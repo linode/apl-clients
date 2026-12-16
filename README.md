@@ -9,7 +9,6 @@ To build and publish new vendor clients, just download and inspect their openapi
 Steps:
 - locate the updated OpenAPI definition (in browser, as some require authentication):
   - Gitea: https://gitea.<your-cluster-suffix>/swagger.v1.json
-  - Keycloak: https://www.keycloak.org/docs-api/<version>/rest-api/openapi.json
   - Harbor: https://harbor.<your-cluster-suffix>/swagger.json
 - put the api spec in `src/vendors/openapi/$vendor/*.json`
 - add a line in `bin/generate-all.sh` to include your package

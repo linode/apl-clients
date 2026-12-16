@@ -34,9 +34,6 @@ apply_patch() {
         # Rename from renderMarkdownRaw as "raw" suffix is used by generator and causes conflicts
         # https://github.com/OpenAPITools/openapi-generator/issues/11827
         jq '.paths."/markdown/raw".post.operationId = "renderRawMarkdown"' $openapi_doc > $inputfile
-    elif [ "$vendor" == "keycloak" ]; then
-        # Remove deprecated endpoint which causes errors
-        jq 'del(.paths."/admin/realms/{realm}/testSMTPConnection")' $openapi_doc > $inputfile
     else
         cp "$openapi_doc" "$inputfile"
     fi
